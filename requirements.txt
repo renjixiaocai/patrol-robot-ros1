@@ -1,0 +1,10 @@
+# 视觉节点 view.py 所需的 Python 依赖（Python 3.8 虚拟环境实测版本）
+rospkg==1.6.0
+numpy==1.24.4
+opencv-python==5.0.0.93
+ultralytics==8.4.173
+torch==2.4.1
+torchvision==0.19.1
+paddleocr==2.7.0.3
+paddlepaddle==3.0.0
+paddlex==3.7.2

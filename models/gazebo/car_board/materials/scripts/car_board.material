@@ -1,0 +1,14 @@
+material Car/BoardMat
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1 1
+      texture_unit
+      {
+        texture car_rear.png
+      }
+    }
+  }
+}

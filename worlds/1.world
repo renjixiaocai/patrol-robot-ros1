@@ -1,0 +1,1880 @@
+<sdf version='1.7'>
+  <world name='default'>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <scene>
+      <ambient>0.75 0.75 0.75 1</ambient>
+      <background>0.75 0.75 0.75 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <model name='ground'>
+      <static>1</static>
+      <link name='ground_link'>
+        <pose>0 0 -0.01 0 -0 0</pose>
+        <collision name='collision_ground'>
+          <geometry>
+            <box>
+              <size>4.2 4.2 0.01</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual_ground'>
+          <geometry>
+            <box>
+              <size>4.2 4.2 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://ground/materials/scripts/ground.material</uri>
+              <name>Ground/MapMat</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.6957 1.6759 0 0 -0 0</pose>
+    </model>
+    <model name='Wall'>
+      <pose>-1.70031 1.68088 0 0 -0 0</pose>
+      <link name='Wall_0'>
+        <collision name='Wall_0_Collision'>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='Wall_0_Visual'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-2.125 0 0 0 -0 1.5708</pose>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='Wall_2'>
+        <collision name='Wall_2_Collision'>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='Wall_2_Visual'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-0 2.125 0 0 -0 0</pose>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='Wall_4'>
+        <collision name='Wall_4_Collision'>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='Wall_4_Visual'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>2.125 0 0 0 -0 -1.5708</pose>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='Wall_6'>
+        <collision name='Wall_6_Collision'>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='Wall_6_Visual'>
+          <pose>0 0 0.25 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>4.35 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-0 -2.125 0 0 -0 3.14159</pose>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <static>1</static>
+    </model>
+    <model name='traffic_light'>
+      <static>1</static>
+      <link name='base'>
+        <pose>0 0 0 0 -0 0</pose>
+        <visual name='box'>
+          <pose>0 0 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.1 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.02 0.02 0.02 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_box'>
+          <pose>0 0 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.1 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='face'>
+          <pose>0 0.051 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.001 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://traffic_light/materials/scripts</uri>
+              <uri>model://traffic_light/materials/textures</uri>
+              <name>TrafficLight/Red</name>
+            </script>
+          </material>
+        </visual>
+        <collision name='col_face'>
+          <pose>0 0.051 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.001 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='leg_l'>
+          <pose>-0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_leg_l'>
+          <pose>-0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='leg_r'>
+          <pose>0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_leg_r'>
+          <pose>0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='foot_l'>
+          <pose>-0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_foot_l'>
+          <pose>-0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='foot_r'>
+          <pose>0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_foot_r'>
+          <pose>0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.005616 2.28567 0 0 -0 0</pose>
+    </model>
+    <model name='traffic_light_0'>
+      <static>1</static>
+      <link name='base'>
+        <pose>0 0 0 0 -0 0</pose>
+        <visual name='box'>
+          <pose>0 0 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.1 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.02 0.02 0.02 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_box'>
+          <pose>0 0 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.1 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='face'>
+          <pose>0 0.051 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.001 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://traffic_light/materials/scripts</uri>
+              <uri>model://traffic_light/materials/textures</uri>
+              <name>TrafficLight/Red</name>
+            </script>
+          </material>
+        </visual>
+        <collision name='col_face'>
+          <pose>0 0.051 0.41 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.001 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='leg_l'>
+          <pose>-0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_leg_l'>
+          <pose>-0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='leg_r'>
+          <pose>0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_leg_r'>
+          <pose>0.31 0 0.24 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.025 0.025 0.48</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='foot_l'>
+          <pose>-0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_foot_l'>
+          <pose>-0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='foot_r'>
+          <pose>0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.15 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+        <collision name='col_foot_r'>
+          <pose>0.31 0 0.0125 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.2 0.025</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-3.05168 1.81737 0 0 -0 0</pose>
+    </model>
+    <model name='man_T15'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T15/meshes/man_T15.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.517811 2.54998 0 0 -0 0</pose>
+    </model>
+    <model name='man_T3'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T3/meshes/man_T3.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.514744 2.63287 0 0 -0 0</pose>
+    </model>
+    <model name='man_T9'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T9/meshes/man_T9.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.515844 2.71586 0 0 -0 0</pose>
+    </model>
+    <model name='man_F1'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_F1/meshes/man_F1.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.516733 2.78302 0 0 -0 0</pose>
+    </model>
+    <model name='man_T12'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T12/meshes/man_T12.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.586335 2.78619 0 0 -0 0</pose>
+    </model>
+    <model name='man_T16'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T16/meshes/man_T16.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.648718 2.78848 0 0 -0 0</pose>
+    </model>
+    <model name='man_T4'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T4/meshes/man_T4.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.649298 2.71828 0 0 -0 0</pose>
+    </model>
+    <model name='man_T10'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T10/meshes/man_T10.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.650448 2.6324 0 0 -0 0</pose>
+    </model>
+    <model name='man_T4_0'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T4/meshes/man_T4.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.651486 2.55486 0 0 -0 0</pose>
+    </model>
+    <model name='man_T10_0'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T10/meshes/man_T10.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.74406 2.3985 0 0 -0 0</pose>
+    </model>
+    <model name='man_T14'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T14/meshes/man_T14.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.83746 2.40273 0 0 -0 0</pose>
+    </model>
+    <model name='man_T7'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T7/meshes/man_T7.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.93706 2.40354 0 0 -0 0</pose>
+    </model>
+    <model name='man_F2'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_F2/meshes/man_F2.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.74221 2.48755 0 0 -0 0</pose>
+    </model>
+    <model name='man_T5'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T5/meshes/man_T5.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.73906 2.55764 0 0 -0 0</pose>
+    </model>
+    <model name='man_T6'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T6/meshes/man_T6.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.73459 2.62859 0 0 -0 0</pose>
+    </model>
+    <model name='man_T8'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.055 0.05 0.15</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <pose>0 0 0.075 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://man_T8/meshes/man_T8.dae</uri>
+              <scale>0.0275 0.0025 0.075</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.72952 2.70384 0 0 -0 0</pose>
+    </model>
+    <model name='car_board'>
+      <static>1</static>
+      <link name='car_board_link'>
+        <pose>0 0 0.125 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.345 0.06 0.25</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.345 0.005 0.25</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://car_board/materials/scripts</uri>
+              <uri>model://car_board/materials/textures</uri>
+              <name>Car/BoardMat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.17599 -0.002534 0 0 -0 0</pose>
+    </model>
+    <model name='car_board_0'>
+      <static>1</static>
+      <link name='car_board_link'>
+        <pose>0 0 0.125 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.345 0.06 0.25</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.345 0.005 0.25</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://car_board/materials/scripts</uri>
+              <uri>model://car_board/materials/textures</uri>
+              <name>Car/BoardMat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.78422 -0.005183 0 0 -0 0</pose>
+    </model>
+    <model name='car_board_1'>
+      <static>1</static>
+      <link name='car_board_link'>
+        <pose>0 0 0.125 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.345 0.06 0.25</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.345 0.005 0.25</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://car_board/materials/scripts</uri>
+              <uri>model://car_board/materials/textures</uri>
+              <name>Car/BoardMat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-3.3812 -0.012092 0 0 -0 0</pose>
+    </model>
+    <model name='plate1'>
+      <static>1</static>
+      <link name='plate1_link'>
+        <pose>0 0 0.015 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://plate1/materials/scripts</uri>
+              <uri>model://plate1/materials/textures</uri>
+              <name>Plate/Plate1Mat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.15863 0.006686 0 0 -0 0</pose>
+    </model>
+    <model name='plate2'>
+      <static>1</static>
+      <link name='plate2_link'>
+        <pose>0 0 0.015 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://plate2/materials/scripts</uri>
+              <uri>model://plate2/materials/textures</uri>
+              <name>Plate/Plate2Mat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.78623 0.068361 0 0 -0 0</pose>
+    </model>
+    <model name='plate3'>
+      <static>1</static>
+      <link name='plate3_link'>
+        <pose>0 0 0.015 0 -0 0</pose>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.095 0.001 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://plate3/materials/scripts</uri>
+              <uri>model://plate3/materials/textures</uri>
+              <name>Plate/Plate3Mat</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-3.38841 -0.005016 0 0 -0 0</pose>
+    </model>
+    <state world_name='default'>
+      <sim_time>463 891000000</sim_time>
+      <real_time>465 526046322</real_time>
+      <wall_time>1791303403 722081919</wall_time>
+      <iterations>463891</iterations>
+      <model name='Wall'>
+        <pose>-1.70031 1.68088 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='Wall_0'>
+          <pose>-3.82531 1.68088 0 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='Wall_2'>
+          <pose>-1.70031 3.80588 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='Wall_4'>
+          <pose>0.42469 1.68088 0 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='Wall_6'>
+          <pose>-1.70031 -0.44412 0 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='car_board'>
+        <pose>-2.17599 -0.002534 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='car_board_link'>
+          <pose>-2.17599 -0.002534 0.125 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='car_board_0'>
+        <pose>-2.78422 -0.005183 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='car_board_link'>
+          <pose>-2.78422 -0.005183 0.125 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='car_board_1'>
+        <pose>-3.3812 -0.012092 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='car_board_link'>
+          <pose>-3.3812 -0.012092 0.125 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='ground'>
+        <pose>-1.6957 1.6759 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='ground_link'>
+          <pose>-1.6957 1.6759 -0.01 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_F1'>
+        <pose>-0.517016 2.72961 0 0 -0 3.1363</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.517016 2.72961 0 0 -0 3.1363</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_F2'>
+        <pose>-1.74221 2.48755 0 0 -0 1.56194</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.74221 2.48755 0 0 -0 1.56194</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T10'>
+        <pose>-0.64916 2.56475 0 0 0 -1.55175</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.64916 2.56475 0 0 0 -1.55175</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T10_0'>
+        <pose>-1.74406 2.3985 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.74406 2.3985 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T12'>
+        <pose>-0.586784 2.73665 0 0 -0 3.13252</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.586784 2.73665 0 0 -0 3.13252</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T14'>
+        <pose>-1.83746 2.40273 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.83746 2.40273 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T15'>
+        <pose>-0.515824 2.45204 0 0 -0 1.59108</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.515824 2.45204 0 0 -0 1.59108</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T16'>
+        <pose>-0.649918 2.73969 0 0 -0 3.11701</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.649918 2.73969 0 0 -0 3.11701</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T3'>
+        <pose>-0.517179 2.54431 0 0 -0 1.5433</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.517179 2.54431 0 0 -0 1.5433</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T4'>
+        <pose>-0.650237 2.66153 0 0 0 -1.58735</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.650237 2.66153 0 0 0 -1.58735</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T4_0'>
+        <pose>-0.654008 2.46353 0 0 0 -1.5984</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.654008 2.46353 0 0 0 -1.5984</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T5'>
+        <pose>-1.73906 2.55764 0 0 -0 1.57132</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.73906 2.55764 0 0 -0 1.57132</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T6'>
+        <pose>-1.73915 2.62854 0 0 -0 1.58159</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.73915 2.62854 0 0 -0 1.58159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T7'>
+        <pose>-1.93706 2.40354 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.93706 2.40354 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T8'>
+        <pose>-1.73929 2.70351 0 0 -0 1.6046</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1.73929 2.70351 0 0 -0 1.6046</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='man_T9'>
+        <pose>-0.518793 2.6469 0 0 -0 1.52807</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.518793 2.6469 0 0 -0 1.52807</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='plate1'>
+        <pose>-2.17186 0.002234 0.106627 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='plate1_link'>
+          <pose>-2.17186 0.002234 0.121627 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='plate2'>
+        <pose>-2.78182 -0.002259 0.103736 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='plate2_link'>
+          <pose>-2.78182 -0.002259 0.118736 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='plate3'>
+        <pose>-3.38571 -0.009609 0.10699 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='plate3_link'>
+          <pose>-3.38571 -0.009609 0.12199 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='traffic_light'>
+        <pose>-0.005612 2.06902 0 0 -0 -3.14158</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>-0.005612 2.06902 0 0 -0 -3.14158</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='traffic_light_0'>
+        <pose>-3.00061 1.78344 0 0 0 -1.5717</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>-3.00061 1.78344 0 0 0 -1.5717</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <light name='sun'>
+        <pose>0 0 10 0 -0 0</pose>
+      </light>
+    </state>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>-0.806225 -2.63009 3.30041 -0 0.597795 1.67146</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>

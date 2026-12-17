@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<sdf version="1.5">
+  <model name="man_T4">
+    <static>true</static>
+    <link name="link">
+      <collision name="c">
+        <pose>0 0 0.075 0 0 0</pose>
+        <geometry><box><size>0.055 0.05 0.15</size><!--碰撞体加厚为6cm方柱(视觉仍是薄片人形)，雷达任意角度可扫到--></box></geometry>
+      </collision>
+      <visual name="v">
+        <pose>0 0 0.075 0 0 0</pose>
+        <geometry><mesh><uri>model://man_T4/meshes/man_T4.dae</uri><scale>0.0275 0.0025 0.075</scale></mesh></geometry>
+
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="ground">
+    <static>true</static>
+
+    <link name="ground_link">
+      <pose>0 0 -0.01 0 0 0</pose>
+      <collision name="collision_ground">
+        <geometry>
+          <box><size>4.2 4.2 0.01</size></box>
+        </geometry>
+      </collision>
+
+      <visual name="visual_ground">
+        <geometry>
+          <box><size>4.2 4.2 0.01</size></box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://ground/materials/scripts/ground.material</uri>
+            <name>Ground/MapMat</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

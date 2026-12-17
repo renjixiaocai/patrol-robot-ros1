@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="plate3">
+    <static>true</static>
+    <link name="plate3_link">
+      <pose>0 0 0.015 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.095 0.001 0.03</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.095 0.001 0.03</size></box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://plate3/materials/scripts</uri>
+            <uri>model://plate3/materials/textures</uri>
+            <name>Plate/Plate3Mat</name>
+          </script>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

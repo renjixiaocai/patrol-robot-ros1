@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="min_robot">
+  <!-- ==================== 地面投影框架 ==================== -->
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.045" rpy="0 0 -1.5708"/>
+  </joint>
+
+  <!-- ==================== base_link（蓝色车身） ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-2.13210870874666E-17 1.42963310878225E-17 0.0253650141083162" rpy="0 0 0" />
+      <mass value="0.268781195830119" />
+      <inertia ixx="0.000877172295130873" ixy="4.96308367531816E-21" ixz="-6.47772904783436E-20"
+               iyy="0.000644339331109315" iyz="-6.30074628317644E-21" izz="0.00125067856058922" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/base_link.STL" /></geometry>
+      <material name="blue"><color rgba="0.2 0.4 0.9 1.0" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/base_link.STL" /></geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== 左后轮（深灰） ==================== -->
+  <link name="l1_Link">
+    <inertial>
+      <origin xyz="2.16637781628864E-05 6.93889390390723E-18 -1.73472347597681E-18" rpy="0 0 0" />
+      <mass value="0.0566468425350409" />
+      <inertia ixx="2.54472072902349E-05" ixy="-6.29012253519553E-22" ixz="-3.55117151898108E-22"
+               iyy="1.46240769904663E-05" iyz="4.10456740398069E-22" izz="1.46240769904663E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/l1_Link.STL" /></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0" /></material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+</link>
+  <joint name="j1" type="continuous">
+    <origin xyz="-0.085 0.06 -0.012629" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="l1_Link" />
+    <axis xyz="-1 0 0" />
+  </joint>
+
+  <!-- ==================== 右后轮（深灰） ==================== -->
+  <link name="l2_Link">
+    <inertial>
+      <origin xyz="2.16637781629003E-05 -6.93889390390723E-18 0" rpy="0 0 0" />
+      <mass value="0.0566468425350409" />
+      <inertia ixx="2.54472072902349E-05" ixy="7.13865274793103E-22" ixz="-7.24625008225117E-22"
+               iyy="1.46240769904663E-05" iyz="4.92120429100114E-22" izz="1.46240769904663E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/l2_Link.STL" /></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0" /></material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+</link>
+  <joint name="j2" type="continuous">
+    <origin xyz="-0.085 -0.06 -0.012629" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="l2_Link" />
+    <axis xyz="-1 0 0" />
+  </joint>
+
+  <!-- ==================== 左前轮（深灰） ==================== -->
+  <link name="r1_Link">
+    <inertial>
+      <origin xyz="-2.16637781629003E-05 6.93889390390723E-18 -3.46944695195361E-18" rpy="0 0 0" />
+      <mass value="0.0566468425350409" />
+      <inertia ixx="2.54472072902349E-05" ixy="-3.24024740187964E-38" ixz="-7.38309409288749E-24"
+               iyy="1.46240769904663E-05" iyz="-1.23102594231313E-38" izz="1.46240769904663E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/r1_Link.STL" /></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0" /></material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+</link>
+  <joint name="j3" type="continuous">
+    <origin xyz="0.085 0.06 -0.012629" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="r1_Link" />
+    <axis xyz="1 0 0" />
+  </joint>
+
+  <!-- ==================== 右前轮（深灰） ==================== -->
+  <link name="r2_Link">
+    <inertial>
+      <origin xyz="-2.16637781628864E-05 -6.93889390390723E-18 -3.46944695195361E-18" rpy="0 0 0" />
+      <mass value="0.0566468425350409" />
+      <inertia ixx="2.54472072902349E-05" ixy="1.30455725892839E-21" ixz="2.69498484575668E-22"
+               iyy="1.46240769904663E-05" iyz="4.65961430866866E-38" izz="1.46240769904663E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/r2_Link.STL" /></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0" /></material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+</link>
+  <joint name="j4" type="continuous">
+    <origin xyz="0.085 -0.06 -0.012629" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="r2_Link" />
+    <axis xyz="1 0 0" />
+  </joint>
+
+  <!-- ==================== 雷达（红色） ==================== -->
+  <link name="lei_Link">
+    <inertial>
+      <origin xyz="4.87271479064922E-19 0 3.46944695195361E-18" rpy="0 0 0" />
+      <mass value="0.0589048622548086" />
+      <inertia ixx="1.36217493964245E-05" ixy="0" ixz="-4.76724596123103E-38"
+               iyy="1.36217493964245E-05" iyz="-4.26869128140131E-38" izz="1.84077694546277E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/lei_Link.STL" /></geometry>
+      <material name="red"><color rgba="0.9 0.1 0.1 1.0" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/lei_Link.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="j5" type="fixed">
+    <origin xyz="0 0 0.03" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="lei_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <!-- ==================== 相机（黄色） ==================== -->
+  <link name="xi_Link">
+    <inertial>
+      <origin xyz="2.17166625977303E-18 -0.000106980972812129 -0.0109760539649294" rpy="0 0 0" />
+      <mass value="0.0180392699081699" />
+      <inertia ixx="9.423162145667E-07" ixy="-9.3003412453461E-24" ixz="-4.28485490156973E-23"
+               iyy="6.00481576414488E-06" iyz="-4.62124627606651E-11" izz="5.73762316888485E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/xi_Link.STL" /></geometry>
+      <material name="yellow"><color rgba="0.9 0.9 0.1 1.0" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://min_robot/meshes/xi_Link.STL" /></geometry>
+    </collision>
+  </link>
+  <joint name="j6" type="fixed">
+    <origin xyz="0 0.082607 0.08" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="xi_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <!-- ==================================================== -->
+  <!-- ==================== Gazebo 扩展 ==================== -->
+  <!-- ==================================================== -->
+
+  <!-- 平面移动控制器 -->
+  <gazebo>
+    
+  </gazebo>
+
+  <!-- ==================== 关闭重力 + 上色 ==================== -->
+  <!-- 关闭重力：让车静止悬在 spawn 位置，不从空中掉落 -->
+  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+  
+  
+  
+  
+  <gazebo reference="lei_Link"><material>Gazebo/Red</material></gazebo>
+  <gazebo reference="xi_Link"><material>Gazebo/Yellow</material></gazebo>
+
+  <!-- 虚拟雷达 -->
+  <gazebo reference="lei_Link">
+    <sensor type="ray" name="lidar_sensor">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>true</visualize>
+      <update_rate>20</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>15.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise>
+      </ray>
+      <plugin name="gazebo_ros_laser" filename="libgazebo_ros_laser.so">
+        <topicName>/scan</topicName>
+        <frameName>lei_Link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- 虚拟相机 -->
+  <gazebo reference="xi_Link">
+    <sensor type="camera" name="camera_sensor">
+      <pose>0 0 0 0 0 1.5708</pose>
+      <update_rate>30.0</update_rate>
+      <camera name="head">
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.02</near><far>50</far></clip>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <alwaysOn>true</alwaysOn>
+        <updateRate>15.0</updateRate>
+        <cameraName>camera</cameraName>
+        <imageTopicName>image_raw</imageTopicName>
+        <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+        <frameName>xi_Link</frameName>
+        <hackBaseline>0.07</hackBaseline>
+        <distortionK1>0.0</distortionK1>
+        <distortionK2>0.0</distortionK2>
+        <distortionK3>0.0</distortionK3>
+        <distortionT1>0.0</distortionT1>
+        <distortionT2>0.0</distortionT2>
+      </plugin>
+    </sensor>
+  </gazebo>
+  
+
+  <!-- 后轮（驱动轮）：摩擦大，提供推力 -->
+  
+  
+
+  <!-- 前轮（从动轮）：摩擦极小，转弯时能自由滑 -->
+  
+  
+  <gazebo>
+    <plugin name="omni_drive_controller" filename="libgazebo_ros_planar_move.so">
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <odometryRate>20.0</odometryRate>
+      <robotBaseFrame>base_footprint</robotBaseFrame>
+      <publishOdomTF>true</publishOdomTF>
+      <publishWheelTF>false</publishWheelTF>
+      <publishWheelJointState>false</publishWheelJointState>
+      <cmdTimeout>0.5</cmdTimeout>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="l1_Link"><mu1>0.001</mu1><mu2>0.001</mu2><kp>100000.0</kp><kd>1.0</kd></gazebo>
+  <gazebo reference="l2_Link"><mu1>0.001</mu1><mu2>0.001</mu2><kp>100000.0</kp><kd>1.0</kd></gazebo>
+  <gazebo reference="r1_Link"><mu1>0.001</mu1><mu2>0.001</mu2><kp>100000.0</kp><kd>1.0</kd></gazebo>
+  <gazebo reference="r2_Link"><mu1>0.001</mu1><mu2>0.001</mu2><kp>100000.0</kp><kd>1.0</kd></gazebo>
+</robot>

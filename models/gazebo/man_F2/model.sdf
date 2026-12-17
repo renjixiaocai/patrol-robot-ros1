@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<sdf version="1.5">
+  <model name="man_F2">
+    <static>true</static>
+    <link name="link">
+      <collision name="c">
+        <pose>0 0 0.075 0 0 0</pose>
+        <geometry><box><size>0.055 0.05 0.15</size></box></geometry>
+      </collision>
+      <visual name="v">
+        <pose>0 0 0.075 0 0 0</pose>
+        <geometry><mesh><uri>model://man_F2/meshes/man_F2.dae</uri><scale>0.0275 0.0025 0.075</scale></mesh></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

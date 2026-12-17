@@ -1,0 +1,16 @@
+obstacle_range: 3.0
+raytrace_range: 3.5
+
+# footprint：按你车体实际尺寸 长0.24 x 宽0.15 加一点余量
+footprint: [[-0.13, -0.09], [-0.13, 0.09], [0.13, 0.09], [0.13, -0.09]]
+inflation_radius: 0.15
+transform_tolerance: 0.5
+
+observation_sources: scan
+scan:
+  sensor_frame: lei_Link          # ← 你的雷达 frame
+  data_type: LaserScan
+  topic: /scan
+  marking: true
+  clearing: true
+cost_scaling_factor: 5.0

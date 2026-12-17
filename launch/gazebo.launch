@@ -1,0 +1,27 @@
+<launch>
+  <!-- 场景模型（红绿灯/车牌/人物/地面/展板）随包放在 models/gazebo 下 -->
+  <env name="GAZEBO_MODEL_PATH" value="$(find min_robot)/models/gazebo:$(optenv GAZEBO_MODEL_PATH)"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find min_robot)/worlds/4.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+  </include>
+
+  <param name="robot_description" textfile="$(find min_robot)/urdf/min_robot.urdf"/>
+
+  <node name="spawn_model" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -param robot_description -model min_robot -x 0 -y 0 -z 0 -Y 1.5708"
+        output="screen"/>
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+
+  <node name="traffic_light_switcher"
+        pkg="min_robot"
+        type="traffic_light_switcher.py"
+        output="screen"
+        launch-prefix="bash -c 'sleep 5; $0 $@'"/>
+</launch>

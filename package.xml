@@ -1,0 +1,20 @@
+<package format="2">
+  <name>min_robot</name>
+  <version>1.0.0</version>
+  <description>
+    <p>ROS 1 (Noetic) 社区巡检小车：Gazebo 仿真 + AMCL/move_base 固定路线巡航，
+    结合 YOLOv8（红绿灯、社区/非社区人员）与 PaddleOCR（车牌识别）。</p>
+  </description>
+  <author>机器人工匠</author>
+  <maintainer email="suiyila2020@outlook.com">机器人工匠</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roslaunch</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>rviz</depend>
+  <depend>joint_state_publisher_gui</depend>
+  <depend>gazebo</depend>
+  <export>
+    <architecture_independent />
+  </export>
+</package>

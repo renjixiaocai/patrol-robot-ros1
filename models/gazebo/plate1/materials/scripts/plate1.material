@@ -1,0 +1,14 @@
+material Plate/Plate1Mat
+{
+  technique
+  {
+    pass
+    {
+      ambient 1 1 1 1
+      texture_unit
+      {
+        texture 11.png
+      }
+    }
+  }
+}

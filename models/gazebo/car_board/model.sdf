@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="car_board">
+    <static>true</static>
+    <link name="car_board_link">
+      <pose>0 0 0.125 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box><size>0.345 0.06 0.25</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.345 0.005 0.25</size></box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://car_board/materials/scripts</uri>
+            <uri>model://car_board/materials/textures</uri>
+            <name>Car/BoardMat</name>
+          </script>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

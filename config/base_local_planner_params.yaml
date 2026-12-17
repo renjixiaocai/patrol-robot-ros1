@@ -1,0 +1,38 @@
+TrajectoryPlannerROS:
+  # ========== 线速度 ==========
+  max_vel_x: 0.5
+  min_vel_x: 0.05
+
+  # ========== 角速度（关键！）==========
+  max_vel_theta: 6.0
+  min_in_place_vel_theta: 3.0
+
+  # ========== 加速度（关键！）==========
+  acc_lim_x: 2.5
+  acc_lim_theta: 10.0
+
+  # ========== 目标容差 ==========
+  yaw_goal_tolerance: 0.05
+  xy_goal_tolerance: 0.08
+
+  # ========== 全向车 ==========
+  holonomic_robot: false
+
+  # ========== 轨迹采样 ==========
+  sim_time: 1.0
+  sim_granularity: 0.05
+  vx_samples: 20
+  vtheta_samples: 80              # 原来 60 → 80，角速度采样更多
+
+  # ========== 打分权重 ==========
+  path_distance_bias: 0.6
+  goal_distance_bias: 1.0
+  occdist_scale: 0.02
+
+  # ========== 其他 ==========
+  dwa: true
+  meter_scoring: true
+  latch_xy_goal_tolerance: true
+  stop_time_buffer: 0.2
+  scaling_speed: 0.25
+  max_scaling_factor: 0.2
